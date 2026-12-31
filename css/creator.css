@@ -1,0 +1,671 @@
+/* =====================================================================
+   CREATE YOUR OWN NEW YEAR LOVE WEBSITE ❤️ — CREATOR, PREVIEW, SHARE & DASHBOARD
+   Matches the existing luxury midnight & champagne-gold aesthetic without
+   modifying any existing sections.
+   ===================================================================== */
+
+.chip-btn-create {
+  border-color: rgba(255, 143, 171, 0.48) !important;
+  background: linear-gradient(135deg, rgba(255, 143, 171, 0.22), rgba(243, 213, 141, 0.16)) !important;
+}
+.chip-btn-create:hover {
+  border-color: rgba(243, 213, 141, 0.72) !important;
+  box-shadow: 0 0 24px rgba(255, 143, 171, 0.28);
+}
+
+.btn-create-hero {
+  background: linear-gradient(135deg, #e05780 0%, #f3d58d 100%);
+  color: #1c0612;
+  font-weight: 600;
+}
+
+/* Modal Overlays */
+.creator-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.creator-modal-overlay[hidden] {
+  display: none !important;
+}
+.creator-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 2, 8, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.creator-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(860px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 26px;
+  border: 1px solid rgba(243, 213, 141, 0.28);
+  background: rgba(18, 7, 22, 0.94);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75), 0 0 50px rgba(255, 143, 171, 0.14);
+  overflow: hidden;
+}
+.creator-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.creator-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.creator-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.creator-modal-sub {
+  color: var(--text-soft);
+  font-size: 0.94rem;
+  margin-top: 0.35rem;
+}
+
+/* Stepper */
+.creator-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+.creator-step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+.creator-step .step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.creator-step.is-active {
+  background: rgba(255, 143, 171, 0.14);
+  border-color: rgba(255, 143, 171, 0.55);
+  color: var(--text-main);
+}
+.creator-step.is-active .step-num {
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  color: #1c0612;
+}
+
+/* Form Body */
+.creator-form-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.creator-step-pane {
+  display: none;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.creator-step-pane.is-active {
+  display: flex;
+}
+.creator-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.creator-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.creator-form-body .field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+.creator-form-body .field-input,
+.creator-form-body .field-textarea,
+.whatsapp-box .field-textarea,
+.generated-url-box .field-input,
+.gate-form .field-input {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(243, 213, 141, 0.24);
+  background: rgba(10, 4, 14, 0.75);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.creator-form-body .field-input:focus,
+.creator-form-body .field-textarea:focus,
+.whatsapp-box .field-textarea:focus,
+.gate-form .field-input:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.16);
+}
+.creator-form-body select.field-input option {
+  background: #18081d;
+  color: #fff7f9;
+}
+
+/* Upload Cards */
+.upload-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.upload-drop-card {
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px dashed rgba(243, 213, 141, 0.32);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.upload-drop-icon {
+  font-size: 1.5rem;
+}
+.upload-drop-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--text-main);
+}
+.upload-drop-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.upload-file-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+.upload-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 143, 171, 0.15);
+  border: 1px solid rgba(255, 143, 171, 0.35);
+  font-size: 0.74rem;
+  color: var(--text-main);
+  max-width: 100%;
+}
+.upload-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+.upload-chip button {
+  color: var(--rose-soft);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Modal Footer */
+.creator-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+.creator-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+/* Live Preview Floating Bar */
+.preview-bar {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 380;
+  width: min(980px, calc(100vw - 1.5rem));
+  padding: 0.65rem 1rem;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: rgba(22, 8, 28, 0.92);
+  border: 1px solid rgba(243, 213, 141, 0.48);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+}
+.preview-bar[hidden] {
+  display: none !important;
+}
+.preview-bar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.preview-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+.preview-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.btn-sm {
+  padding: 0.5rem 0.9rem !important;
+  font-size: 0.8rem !important;
+}
+
+/* Result & WhatsApp Share Modal */
+.share-result-card {
+  width: min(640px, 100%);
+  text-align: center;
+  overflow-y: auto;
+}
+.result-celebration-icon {
+  font-size: 2.3rem;
+  margin-bottom: 0.35rem;
+}
+.generated-url-box {
+  display: flex;
+  gap: 0.55rem;
+  margin: 1.15rem 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.generated-url-box .field-input {
+  flex: 1;
+  min-width: 200px;
+  font-family: monospace;
+  font-size: 0.86rem;
+  color: var(--gold-bright);
+}
+.whatsapp-box {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(37, 211, 102, 0.32);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.whatsapp-box .field-label span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-bottom: 0.45rem;
+}
+.whatsapp-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+}
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.88rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(37, 211, 102, 0.45);
+}
+.result-footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Password Gate */
+.password-gate-card {
+  width: min(440px, 100%);
+  text-align: center;
+}
+.gate-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+.gate-error {
+  color: #ff8fab;
+  font-size: 0.86rem;
+}
+
+/* Dashboard */
+.dashboard-card {
+  width: min(880px, 100%);
+}
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.dashboard-count {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.dashboard-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-right: 0.25rem;
+}
+.dashboard-item {
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 213, 141, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.dashboard-item-info h4 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+.dashboard-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+.dash-pill {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 143, 171, 0.14);
+  color: var(--rose-soft);
+  border: 1px solid rgba(255, 143, 171, 0.25);
+}
+.dashboard-item-url {
+  font-size: 0.78rem;
+  color: var(--gold);
+  word-break: break-all;
+}
+.dashboard-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.dashboard-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-soft);
+}
+
+/* Optional Style Accents ONLY for Generated/Previewed Websites */
+body.site-style-cute {
+  --rose: #ff9ec7;
+  --gold: #ffe08a;
+}
+body.site-style-friendship {
+  --rose: #7dd3fc;
+  --gold: #fde047;
+}
+body.site-style-cinematic {
+  --rose: #f472b6;
+  --gold: #facc15;
+}
+body.site-style-luxury {
+  --rose: #f3d58d;
+  --gold: #fff0c2;
+}
+
+@media (max-width: 720px) {
+  .creator-steps {
+    grid-template-columns: 1fr;
+  }
+  .creator-grid-2,
+  .creator-grid-3,
+  .upload-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-bar {
+    top: auto;
+    bottom: 84px;
+  }
+}
+
+/* 4-step stepper & Occasion Cards */
+.creator-steps-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.creator-pane-intro {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+.occasion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.65rem;
+  border-radius: 16px;
+  border: 1px solid rgba(243, 213, 141, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-soft);
+  text-align: center;
+  transition: all 0.25s ease;
+}
+.occasion-card span {
+  font-size: 1.55rem;
+}
+.occasion-card strong {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.occasion-card:hover {
+  border-color: rgba(255, 143, 171, 0.55);
+  transform: translateY(-2px);
+  background: rgba(255, 143, 171, 0.08);
+}
+.occasion-card.is-selected {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(255, 143, 171, 0.2), rgba(243, 213, 141, 0.16));
+  color: var(--text-main);
+  box-shadow: 0 0 24px rgba(243, 213, 141, 0.22);
+}
+
+/* Password Input + Toggle + Strength */
+.security-box {
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 143, 171, 0.06);
+  border: 1px solid rgba(255, 143, 171, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.security-box h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold);
+}
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-input-wrap .field-input {
+  padding-right: 2.6rem;
+}
+.pw-toggle-btn {
+  position: absolute;
+  right: 0.65rem;
+  font-size: 1rem;
+  opacity: 0.78;
+  transition: opacity 0.2s;
+}
+.pw-toggle-btn:hover {
+  opacity: 1;
+}
+.pw-strength-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+.pw-strength-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.pw-strength-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Romantic Password Gate */
+.password-gate-overlay {
+  z-index: 500;
+}
+.gate-romantic-backdrop {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(224, 87, 128, 0.28), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(183, 138, 255, 0.24), transparent 55%),
+    rgba(7, 3, 10, 0.96);
+}
+.gate-floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.gate-floating-hearts span {
+  position: absolute;
+  bottom: -10%;
+  font-size: 1.5rem;
+  opacity: 0.35;
+  animation: gateFloatUp 10s linear infinite;
+}
+.gate-floating-hearts span:nth-child(1) { left: 12%; animation-delay: 0s; }
+.gate-floating-hearts span:nth-child(2) { left: 32%; animation-delay: 2.2s; }
+.gate-floating-hearts span:nth-child(3) { left: 54%; animation-delay: 4.5s; }
+.gate-floating-hearts span:nth-child(4) { left: 74%; animation-delay: 1.4s; }
+.gate-floating-hearts span:nth-child(5) { left: 88%; animation-delay: 3.6s; }
+@keyframes gateFloatUp {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  20% { opacity: 0.45; }
+  80% { opacity: 0.35; }
+  100% { transform: translateY(-115vh) scale(1.25); opacity: 0; }
+}
+.gate-hint {
+  margin-top: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* Final Page Recipient "Create Your Own Surprise ❤️" */
+.recipient-create-yours {
+  margin-top: 3.2rem;
+  padding: 1.8rem 1.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(243, 213, 141, 0.28);
+  text-align: center;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.recipient-create-yours[hidden] {
+  display: none !important;
+}
+.rcy-text {
+  color: var(--text-soft);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .creator-steps-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

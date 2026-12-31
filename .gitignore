@@ -1,0 +1,24 @@
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Private database
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Private uploads
+data/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

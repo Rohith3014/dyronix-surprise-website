@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DYRONIX Admin Portal 👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- 1. ADMIN LOGIN VIEW -->
+  <section id="admin-login-view" class="admin-auth-screen">
+    <div class="admin-auth-card glass-card">
+      <div class="brand-pill">👑 DYRONIX ADMIN</div>
+      <h1>Administrator Sign In</h1>
+      <p class="muted">Authorized platform administration only. All access is audited.</p>
+      <form id="admin-login-form" class="auth-form">
+        <label>
+          <span>Admin Email</span>
+          <input type="email" id="admin-email" required autocomplete="email" placeholder="admin@domain.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="admin-password" required autocomplete="current-password" placeholder="Enter admin password" />
+        </label>
+        <p id="admin-login-error" class="error-msg" hidden></p>
+        <button type="submit" class="btn-primary" id="admin-login-btn">Sign In Securely 🔐</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. FORCE PASSWORD CHANGE VIEW (FIRST LOGIN) -->
+  <section id="admin-change-pw-view" class="admin-auth-screen" hidden>
+    <div class="admin-auth-card glass-card">
+      <div class="brand-pill">🔐 SECURITY REQUIREMENT</div>
+      <h1>Change Initial Password</h1>
+      <p class="muted">You must replace the initial bootstrap password before accessing the DYRONIX Admin Dashboard.</p>
+      <form id="admin-change-pw-form" class="auth-form">
+        <label>
+          <span>New Admin Password (min 8 characters)</span>
+          <input type="password" id="new-admin-pw" required minlength="8" autocomplete="new-password" />
+        </label>
+        <label>
+          <span>Confirm New Password</span>
+          <input type="password" id="confirm-admin-pw" required minlength="8" autocomplete="new-password" />
+        </label>
+        <p id="admin-cpw-error" class="error-msg" hidden></p>
+        <button type="submit" class="btn-primary">Update Password &amp; Continue →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. ADMIN DASHBOARD -->
+  <div id="admin-dashboard-view" class="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="topbar-brand">
+        <span class="crown">👑</span>
+        <div>
+          <strong>DYRONIX</strong>
+          <small>Surprise Platform Admin</small>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <button type="button" class="nav-tab is-active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-tab" data-tab="websites">Websites</button>
+        <button type="button" class="nav-tab" data-tab="users">Creators</button>
+        <button type="button" class="nav-tab" data-tab="logs">Activity &amp; Security Logs</button>
+      </nav>
+      <div class="topbar-right">
+        <span id="admin-email-badge" class="admin-badge"></span>
+        <button type="button" class="btn-outline" id="admin-logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="privacy-notice">
+        <strong>🔒 Privacy-First Administration:</strong> User passwords, private love letters, personal messages, and uploaded private media are encrypted/isolated and are never exposed in the Admin Portal.
+      </div>
+
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-pane is-active" data-pane="overview">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="overview-panels">
+          <div class="glass-card panel-box">
+            <h3>Occasion-Wise Websites</h3>
+            <div id="occasion-stats-list" class="mini-list"></div>
+          </div>
+          <div class="glass-card panel-box">
+            <h3>Recent Website Creations</h3>
+            <div id="recent-creations-list" class="mini-list"></div>
+          </div>
+          <div class="glass-card panel-box">
+            <h3>Recent Security &amp; Login Activity</h3>
+            <div id="recent-security-list" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: WEBSITES -->
+      <section class="tab-pane" data-pane="websites">
+        <div class="filter-bar glass-card">
+          <input type="search" id="filter-search" placeholder="Search by ID, title, creator, email, or loved one..." />
+          <select id="filter-occasion">
+            <option value="">All Occasions</option>
+          </select>
+          <input type="date" id="filter-date" title="Filter by creation date" />
+          <select id="filter-sort">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="views">Most Views</option>
+          </select>
+        </div>
+
+        <div class="table-wrap glass-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Website ID</th>
+                <th>Title &amp; Occasion</th>
+                <th>Creator</th>
+                <th>Loved One</th>
+                <th>Views</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="websites-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: CREATORS -->
+      <section class="tab-pane" data-pane="users">
+        <div class="filter-bar glass-card">
+          <input type="search" id="user-search" placeholder="Search creators by ID, name, or email..." />
+        </div>
+        <div class="table-wrap glass-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Creator ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Websites</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: LOGS -->
+      <section class="tab-pane" data-pane="logs">
+        <div class="logs-grid">
+          <div class="glass-card panel-box">
+            <h3>Security Events</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Website ID</th>
+                    <th>Status</th>
+                    <th>Detail</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="security-logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass-card panel-box">
+            <h3>Admin Audit Logs</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Metadata Modal -->
+  <div id="meta-modal" class="meta-modal" hidden>
+    <div class="meta-backdrop" id="meta-backdrop"></div>
+    <div class="meta-card glass-card">
+      <div class="meta-head">
+        <h3>Website Metadata</h3>
+        <button type="button" id="meta-close" class="btn-outline">×</button>
+      </div>
+      <div id="meta-body" class="meta-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

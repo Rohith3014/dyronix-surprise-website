@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09040b" />
+  <title>Our Forever Begins With You ❤️💍</title>
+  <meta name="description" content="A cinematic New Year 2027 romantic surprise website — our love story, letter, memories, and forever promise." />
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/creator.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Ambient Layers -->
+  <div id="three-bg" aria-hidden="true"></div>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="global-fx-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       1. CINEMATIC LOADING SCREEN
+       ================================================================ -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-aurora" aria-hidden="true"></div>
+    <canvas id="loader-canvas" aria-hidden="true"></canvas>
+    <div class="loader-content">
+      <div class="loader-heart-wrap" aria-hidden="true">
+        <svg class="loader-heart" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="heartGoldPink" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7d794" />
+              <stop offset="50%" stop-color="#ff8fab" />
+              <stop offset="100%" stop-color="#b565a7" />
+            </linearGradient>
+          </defs>
+          <path d="M32 54s-21-12.5-21-27.5C11 18.2 17.6 12 25 12c4.4 0 6.8 2.4 7 4.4.2-2 2.6-4.4 7-4.4 7.4 0 14 6.2 14 14.5C53 41.5 32 54 32 54z" stroke="url(#heartGoldPink)" stroke-width="2" fill="rgba(255,143,171,0.16)" />
+        </svg>
+        <div class="loader-ring"></div>
+      </div>
+      <p class="loader-title" id="loader-message">Creating a little universe just for you...</p>
+      <p class="loader-subtext" id="loader-subtext">Please turn your sound on for the full experience</p>
+      <div class="loader-progress-track" aria-hidden="true">
+        <div class="loader-progress-bar" id="loader-progress"></div>
+      </div>
+      <button type="button" class="btn-enter" id="loader-enter-btn" hidden>
+        <span>Enter Our Universe ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       TOP GLASS HEADER & SECTION PROGRESS
+       ================================================================ -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" data-scroll-to="#hero">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-text" id="header-brand">Our Forever • 2027</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#countdown" data-scroll-to="#countdown">Countdown</a>
+      <a href="#story" data-scroll-to="#story">Our Story</a>
+      <a href="#letter" data-scroll-to="#letter">Letter</a>
+      <a href="#future-wife" data-scroll-to="#future-wife">Promise</a>
+      <a href="#memories" data-scroll-to="#memories">Memories</a>
+      <a href="#fireworks" data-scroll-to="#fireworks">2027</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="chip-btn chip-btn-create" id="open-creator-btn" title="Create your own personalized New Year surprise website">
+        <span aria-hidden="true">❤️</span>
+        <span class="chip-label">Create Surprise</span>
+      </button>
+      <button type="button" class="chip-btn" id="open-dashboard-btn" title="View, edit & share your created surprise websites">
+        <span aria-hidden="true">📂</span>
+        <span class="chip-label">My Websites</span>
+      </button>
+      <button type="button" class="chip-btn" id="open-studio-btn" title="Upload your photos, videos, song & edit all text">
+        <span aria-hidden="true">✨</span>
+        <span class="chip-label">Customize</span>
+      </button>
+    </div>
+    <div class="scroll-progress-line" id="scroll-progress-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- Vertical Chapter Dots (Desktop) -->
+  <aside class="chapter-dots" aria-label="Section navigation">
+    <button type="button" class="chapter-dot is-active" data-scroll-to="#hero" data-label="Welcome"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#countdown" data-label="Countdown"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#story" data-label="Our Story"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#letter" data-label="Love Letter"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#future-wife" data-label="Future Wife"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#memories" data-label="Memories"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#fireworks" data-label="Fireworks"></button>
+    <button type="button" class="chapter-dot" data-scroll-to="#final-surprise" data-label="Forever"></button>
+  </aside>
+
+  <main id="smooth-content">
+
+    <!-- ==============================================================
+         2. HERO SECTION — THE FIRST IMPRESSION
+         ============================================================== -->
+    <section id="hero" class="section hero-section">
+      <canvas id="hero-fireworks-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">A Cinematic New Year Surprise • 2027</p>
+          <h1 class="hero-title" id="hero-title">Happy New Year 2027, My Love ❤️</h1>
+          <p class="hero-subtitle" id="hero-subtitle">Another year begins... and my heart still chooses you, every single day.</p>
+          <p class="hero-couple-names" id="hero-couple-names">[Your Name] &amp; [Her Name]</p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-luxury btn-glow" id="hero-open-btn">
+              <span id="hero-btn-text">Open Your Surprise 💌</span>
+              <span class="btn-shimmer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-ghost" id="hero-sound-btn">
+              <span class="sound-icon" aria-hidden="true">♫</span>
+              <span id="hero-sound-label">Play Our Song</span>
+            </button>
+            <button type="button" class="btn-luxury btn-create-hero" id="hero-create-btn">
+              <span>Create Your Surprise Website ❤️</span>
+              <span class="btn-shimmer" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame-card tilt-card" id="hero-photo-frame" data-media-slot="hero">
+            <div class="hero-frame-halo" aria-hidden="true"></div>
+            <div class="hero-frame-inner" id="hero-media-container">
+              <!-- Populated dynamically with uploaded photo or luxury placeholder -->
+            </div>
+            <div class="hero-frame-caption">
+              <span class="frame-sparkle" aria-hidden="true">✦</span>
+              <span id="hero-photo-caption">Us — my favorite place to be</span>
+            </div>
+            <button type="button" class="slot-quick-upload" data-upload-slot="hero" title="Upload your couple photo">
+              <span>📷 Add Photo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll into our story</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         3. ROMANTIC NEW YEAR COUNTDOWN
+         ============================================================== -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container countdown-container">
+        <p class="eyebrow" id="countdown-eyebrow">Counting Every Heartbeat</p>
+        <h2 class="section-title" id="countdown-title">Until Our 2027 Begins</h2>
+        <p class="section-subtitle" id="countdown-subtitle">Every second brings me closer to another year of loving you.</p>
+
+        <div class="countdown-card glass-panel" id="countdown-live">
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <div class="unit-glow"></div>
+              <span class="unit-number" id="cd-days">00</span>
+              <span class="unit-label">Days</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <div class="unit-glow"></div>
+              <span class="unit-number" id="cd-hours">00</span>
+              <span class="unit-label">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <div class="unit-glow"></div>
+              <span class="unit-number" id="cd-minutes">00</span>
+              <span class="unit-label">Minutes</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <div class="unit-glow"></div>
+              <span class="unit-number" id="cd-seconds">00</span>
+              <span class="unit-label">Seconds</span>
+            </div>
+          </div>
+          <p class="countdown-note" id="countdown-note">Target date: January 1, 2027</p>
+        </div>
+
+        <div class="countdown-complete glass-panel" id="countdown-complete" hidden>
+          <div class="complete-heart" aria-hidden="true">❤️</div>
+          <h3 class="complete-title" id="countdown-complete-title">Our Forever Countdown Has Just Begun ❤️</h3>
+          <p class="complete-subtitle" id="countdown-complete-subtitle">Happy New Year 2027, my love. Here is to every tomorrow we will share.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         4. OUR LOVE STORY — CINEMATIC TIMELINE
+         ============================================================== -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow" id="timeline-eyebrow">Chapter By Chapter</p>
+          <h2 class="section-title" id="timeline-title">Our Love Story</h2>
+          <p class="section-subtitle" id="timeline-subtitle">Every moment with you is a frame from the most beautiful movie I could ever live.</p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine-fill" id="timeline-spine-fill"></div>
+          </div>
+          <div class="timeline-items" id="timeline-items">
+            <!-- Rendered dynamically from SITE_CONFIG.timeline.milestones -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         5. THE HEARTFELT LOVE LETTER — 3D ENVELOPE
+         ============================================================== -->
+    <section id="letter" class="section letter-section">
+      <div class="letter-ambient-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow" id="letter-eyebrow">Sealed With All My Heart</p>
+          <h2 class="section-title" id="letter-title">A Letter For You</h2>
+          <p class="section-subtitle" id="letter-hint">Click the golden wax seal to open your letter</p>
+        </div>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="love-envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open love letter envelope">
+            <div class="envelope-shadow" aria-hidden="true"></div>
+            <div class="envelope-back" aria-hidden="true"></div>
+
+            <!-- Rising Letter Preview inside envelope -->
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <div class="letter-preview-lines">
+                <span class="script-preview">My love, ❤️</span>
+                <span>As we welcome 2027...</span>
+                <span class="preview-bar"></span>
+                <span class="preview-bar short"></span>
+              </div>
+            </div>
+
+            <div class="envelope-front-left" aria-hidden="true"></div>
+            <div class="envelope-front-right" aria-hidden="true"></div>
+            <div class="envelope-front-bottom" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+
+            <button type="button" class="wax-seal" id="wax-seal-btn" aria-label="Break wax seal and read letter">
+              <span class="wax-seal-ring" aria-hidden="true"></span>
+              <span class="wax-seal-icon" aria-hidden="true">♥</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-ghost letter-toggle-btn" id="letter-toggle-btn">
+            <span>Open My Letter 💌</span>
+          </button>
+        </div>
+
+        <!-- Full Unfolded Letter Parchment -->
+        <article class="letter-paper-wrap" id="letter-paper-wrap" hidden aria-live="polite">
+          <div class="letter-paper">
+            <div class="letter-corner tl" aria-hidden="true"></div>
+            <div class="letter-corner tr" aria-hidden="true"></div>
+            <div class="letter-corner bl" aria-hidden="true"></div>
+            <div class="letter-corner br" aria-hidden="true"></div>
+
+            <div class="letter-header-ornament" aria-hidden="true">✦ ♥ ✦</div>
+            <p class="letter-salutation" id="letter-salutation"></p>
+            <div class="letter-body" id="letter-body"></div>
+            <p class="letter-closing" id="letter-closing"></p>
+            <p class="letter-signature" id="letter-signature"></p>
+
+            <div class="letter-footer-actions">
+              <button type="button" class="btn-ghost" id="close-letter-btn">Fold Letter Back</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         6. FUTURE WIFE SECTION — CHAMPAGNE GOLD & ROSES
+         ============================================================== -->
+    <section id="future-wife" class="section future-wife-section">
+      <div class="wedding-aurora" aria-hidden="true"></div>
+      <div class="wedding-rays" aria-hidden="true"></div>
+
+      <div class="container future-wife-container">
+        <div class="ring-showcase" aria-hidden="true">
+          <div class="ring-orbit ring-orbit-1"></div>
+          <div class="ring-orbit ring-orbit-2"></div>
+          <div class="ring-halo"></div>
+
+          <!-- Crafted Luxury Animated Diamond Ring SVG -->
+          <svg class="diamond-ring-svg" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldBand" x1="30" y1="80" x2="230" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff4cc" />
+                <stop offset="28%" stop-color="#e9c46a" />
+                <stop offset="55%" stop-color="#c9933b" />
+                <stop offset="80%" stop-color="#f6df98" />
+                <stop offset="100%" stop-color="#9e6d24" />
+              </linearGradient>
+              <linearGradient id="diamondTop" x1="90" y1="20" x2="170" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#ffe8f1" />
+                <stop offset="70%" stop-color="#e3f0ff" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <linearGradient id="diamondFacet" x1="130" y1="20" x2="130" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#f7d6e6" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#d8b9ff" stop-opacity="0.45" />
+              </linearGradient>
+              <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Band Back Glow -->
+            <ellipse cx="130" cy="176" rx="76" ry="74" stroke="url(#goldBand)" stroke-width="18" opacity="0.22" filter="url(#softGlow)" />
+            <!-- Main Gold Band -->
+            <ellipse cx="130" cy="176" rx="74" ry="72" stroke="url(#goldBand)" stroke-width="13" />
+            <ellipse cx="130" cy="176" rx="74" ry="72" stroke="#fff7dd" stroke-width="1.5" opacity="0.65" />
+
+            <!-- Inner Ring Shadow / Highlight -->
+            <ellipse cx="130" cy="176" rx="67" ry="65" stroke="#5d3f12" stroke-width="1.2" opacity="0.4" />
+
+            <!-- Prongs / Crown -->
+            <path d="M104 106 L94 64 L108 102" fill="url(#goldBand)" />
+            <path d="M156 106 L166 64 L152 102" fill="url(#goldBand)" />
+            <path d="M118 104 L115 62 L124 101" fill="url(#goldBand)" opacity="0.9" />
+            <path d="M142 104 L145 62 L136 101" fill="url(#goldBand)" opacity="0.9" />
+            <ellipse cx="130" cy="105" rx="22" ry="7" fill="url(#goldBand)" />
+
+            <!-- Diamond Stone -->
+            <g filter="url(#softGlow)">
+              <polygon points="104,40 156,40 174,62 130,98 86,62" fill="url(#diamondTop)" stroke="#ffffff" stroke-width="1.2" />
+              <polygon points="104,40 156,40 144,62 116,62" fill="url(#diamondFacet)" opacity="0.85" />
+              <polygon points="86,62 116,62 130,98" fill="#ffe6f0" opacity="0.55" />
+              <polygon points="174,62 144,62 130,98" fill="#e6dcff" opacity="0.55" />
+              <polygon points="116,62 144,62 130,98" fill="#ffffff" opacity="0.72" />
+            </g>
+
+            <!-- Sparkle Stars -->
+            <path class="ring-sparkle sp-1" d="M130 8 L133 21 L146 24 L133 27 L130 40 L127 27 L114 24 L127 21 Z" fill="#fff7dd" />
+            <path class="ring-sparkle sp-2" d="M188 38 L190 46 L198 48 L190 50 L188 58 L186 50 L178 48 L186 46 Z" fill="#ffcad8" />
+            <path class="ring-sparkle sp-3" d="M72 48 L74 55 L81 57 L74 59 L72 66 L70 59 L63 57 L70 55 Z" fill="#f7e2a0" />
+          </svg>
+        </div>
+
+        <p class="eyebrow gold-eyebrow" id="fw-eyebrow">A Promise Written In Gold</p>
+        <h2 class="section-title gold-title" id="fw-title">To My Girlfriend Today, My Wife Tomorrow 💍</h2>
+
+        <div class="fw-copy" id="fw-copy"></div>
+
+        <div class="fw-badge-row">
+          <div class="fw-pill">
+            <span class="fw-pill-dot" aria-hidden="true"></span>
+            <span id="fw-badge">Future Mrs. [Last Name]</span>
+          </div>
+          <div class="fw-pill subtle">
+            <span id="fw-note">Always &amp; Forever</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         7. PHOTO & VIDEO MEMORIES — 3D POLAROID & SWIPE GALLERY
+         ============================================================== -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow" id="gallery-eyebrow">Captured Forever</p>
+          <h2 class="section-title" id="gallery-title">Photo &amp; Video Memories</h2>
+          <p class="section-subtitle" id="gallery-subtitle">Tap any Polaroid to reveal a shower of hearts or open it in full screen.</p>
+        </div>
+
+        <!-- Gallery Filter / Mobile Swipe Controls -->
+        <div class="gallery-toolbar">
+          <div class="gallery-tabs" role="tablist" aria-label="Memory media filter">
+            <button type="button" class="gallery-tab is-active" data-filter="all" role="tab" aria-selected="true">All Memories</button>
+            <button type="button" class="gallery-tab" data-filter="photos" role="tab" aria-selected="false">Photos</button>
+            <button type="button" class="gallery-tab" data-filter="videos" role="tab" aria-selected="false">Videos</button>
+          </div>
+          <div class="gallery-swipe-hint">
+            <button type="button" class="icon-circle" id="gallery-prev" aria-label="Previous memory">‹</button>
+            <button type="button" class="icon-circle" id="gallery-next" aria-label="Next memory">›</button>
+          </div>
+        </div>
+
+        <!-- 3D Polaroid Photo Track -->
+        <div class="polaroid-stage" id="polaroid-stage">
+          <div class="polaroid-track" id="polaroid-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Cinematic Video Cards -->
+        <div class="video-gallery-wrap" id="video-gallery-wrap">
+          <h3 class="sub-section-heading">Cinematic Video Moments</h3>
+          <div class="video-grid" id="video-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         8. MUSIC EXPERIENCE — DEDICATED INTERLUDE BANNER
+         ============================================================== -->
+    <section id="music-section" class="section music-interlude-section">
+      <div class="container">
+        <div class="music-feature-card glass-panel">
+          <div class="music-feature-left">
+            <p class="eyebrow">Our Soundtrack</p>
+            <h2 class="music-feature-title" id="music-caption">Every love story has a song... and this one is ours 🎵</h2>
+            <p class="music-feature-sub">Enjoy the built-in romantic piano serenade or upload our special song below — it stays playing seamlessly as you explore every section.</p>
+            <div class="music-feature-controls">
+              <button type="button" class="btn-luxury" id="music-feature-toggle">
+                <span id="music-feature-toggle-text">Play Romantic Music ▶</span>
+              </button>
+              <label class="btn-ghost file-label" for="song-upload-input">
+                <span>Upload Our Song (MP3/WAV)</span>
+              </label>
+              <input type="file" id="song-upload-input" accept="audio/*" hidden />
+            </div>
+            <p class="music-now-playing" id="music-track-name">Now queued: Midnight Piano Serenade (Built-in)</p>
+          </div>
+          <div class="music-feature-right" aria-hidden="true">
+            <div class="vinyl-disc" id="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>2027</span>
+                <span>♥</span>
+              </div>
+            </div>
+            <canvas id="feature-visualizer" width="280" height="72"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         9. NEW YEAR 2027 FIREWORKS CELEBRATION
+         ============================================================== -->
+    <section id="fireworks" class="section fireworks-section">
+      <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+      <div class="fireworks-vignette" aria-hidden="true"></div>
+
+      <div class="container fireworks-overlay-content">
+        <p class="eyebrow" id="fwk-eyebrow">Welcome To Our New Chapter</p>
+        <div class="fireworks-year" id="fwk-year" aria-label="2027">2027</div>
+        <h2 class="fireworks-title" id="fwk-title">Cheers To A Lifetime Of Us</h2>
+        <p class="fireworks-subtitle" id="fwk-subtitle">May every sky we look up at glow as brightly as the love we share.</p>
+        <button type="button" class="btn-luxury btn-glow" id="launch-fireworks-btn">
+          <span id="fwk-btn-text">Launch More Fireworks ✨</span>
+        </button>
+        <p class="fireworks-tap-hint">Tap anywhere in the sky to launch a firework</p>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         10. FINAL SURPRISE — BREATHTAKING FINALE
+         ============================================================== -->
+    <section id="final-surprise" class="section final-section">
+      <div class="final-aurora" aria-hidden="true"></div>
+      <div class="container final-container">
+        <p class="eyebrow" id="final-eyebrow">From The Depth Of My Soul</p>
+
+        <div class="final-lines" id="final-lines">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <p class="final-closing" id="final-closing">Forever Yours. ❤️💍</p>
+
+        <div class="final-heart-beating" aria-hidden="true">
+          <div class="heart-pulse-ring r1"></div>
+          <div class="heart-pulse-ring r2"></div>
+          <div class="heart-core">❤️</div>
+        </div>
+
+        <button type="button" class="btn-luxury btn-proposal" id="final-promise-btn">
+          <span id="final-btn-text">One Last Promise ❤️</span>
+        </button>
+
+        <!-- Shown ONLY at the very end for recipients of /surprise/:id -->
+        <div class="recipient-create-yours glass-panel" id="recipient-create-yours-section" hidden>
+          <p class="rcy-text">
+            Someone made this beautiful surprise just for you. ❤️<br />
+            Now it's your turn to create a magical surprise for someone special.<br />
+            Create your own personalized website and make someone smile.
+          </p>
+          <a href="/?create=1" class="btn-luxury btn-glow" id="recipient-create-yours-btn">
+            <span>Create Your Own Surprise ❤️</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted with all my love for <span id="footer-her-name">[Her Name]</span> • Happy New Year 2027 ❤️💍</p>
+  </footer>
+
+  <!-- ================================================================
+       PERSISTENT FLOATING MUSIC DOCK
+       ================================================================ -->
+  <div class="music-dock glass-panel" id="music-dock" role="region" aria-label="Music player controls">
+    <button type="button" class="dock-play-btn" id="dock-play-btn" aria-label="Play romantic music" aria-pressed="false">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <div class="dock-meta">
+      <div class="dock-title" id="dock-track-name">Midnight Piano Serenade</div>
+      <canvas id="dock-visualizer" width="120" height="22" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="dock-volume">
+      <span class="vol-icon" aria-hidden="true">♪</span>
+      <input type="range" id="dock-volume-slider" min="0" max="1" step="0.01" value="0.65" aria-label="Music volume" />
+    </div>
+
+    <button type="button" class="dock-upload-btn" id="dock-upload-btn" title="Upload your own song">
+      <span aria-hidden="true">＋</span>
+    </button>
+  </div>
+
+  <!-- ================================================================
+       FULLSCREEN PHOTO LIGHTBOX
+       ================================================================ -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo memory viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">×</button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">›</button>
+
+    <div class="lightbox-stage">
+      <div class="lightbox-media-box" id="lightbox-media-box"></div>
+      <div class="lightbox-caption-bar">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-date" id="lightbox-date"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       FINAL PROPOSAL REVEAL OVERLAY
+       ================================================================ -->
+  <div class="proposal-modal" id="proposal-modal" hidden role="dialog" aria-modal="true" aria-label="Forever promise">
+    <div class="proposal-backdrop" id="proposal-backdrop"></div>
+    <canvas id="proposal-canvas" aria-hidden="true"></canvas>
+    <div class="proposal-card glass-panel">
+      <button type="button" class="proposal-close" id="proposal-close" aria-label="Close">×</button>
+      <div class="proposal-icon" aria-hidden="true">💍</div>
+      <h2 class="proposal-title" id="proposal-title">Will you be my forever? 💍❤️</h2>
+      <p class="proposal-subtitle" id="proposal-subtitle">No matter how many years come and go, my answer will always be you.</p>
+      <button type="button" class="btn-luxury btn-glow" id="proposal-yes-btn">
+        <span id="proposal-yes-text">Yes, Forever ❤️</span>
+      </button>
+      <div class="proposal-answer" id="proposal-answer" hidden></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       PERSONALIZE & UPLOAD STUDIO DRAWER
+       (Edit all text, dates, captions & upload real photos/videos/music)
+       ================================================================ -->
+  <div class="studio-drawer" id="studio-drawer" hidden role="dialog" aria-modal="true" aria-label="Customize website content and media">
+    <div class="studio-backdrop" id="studio-backdrop"></div>
+    <aside class="studio-panel">
+      <div class="studio-header">
+        <div>
+          <h3>Customize Our Universe ✨</h3>
+          <p>Edit text, dates, captions, or preview your real photos, videos &amp; song.</p>
+        </div>
+        <button type="button" class="studio-close" id="studio-close" aria-label="Close customize panel">×</button>
+      </div>
+
+      <div class="studio-tabs" role="tablist">
+        <button type="button" class="studio-tab is-active" data-studio-tab="general">Names &amp; Hero</button>
+        <button type="button" class="studio-tab" data-studio-tab="story">Love Story</button>
+        <button type="button" class="studio-tab" data-studio-tab="letter">Letter &amp; Finale</button>
+        <button type="button" class="studio-tab" data-studio-tab="media">Photos &amp; Videos</button>
+      </div>
+
+      <div class="studio-body" id="studio-body">
+        <!-- Dynamically generated editable fields -->
+      </div>
+
+      <div class="studio-footer">
+        <button type="button" class="btn-ghost danger" id="studio-reset-btn">Reset Defaults</button>
+        <div class="studio-footer-right">
+          <button type="button" class="btn-ghost" id="studio-export-btn">Export config.js</button>
+          <button type="button" class="btn-luxury" id="studio-save-btn">Save Changes</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================================================================
+       LIVE PREVIEW CONTROL BAR
+       ================================================================ -->
+  <div class="preview-bar glass-panel" id="preview-bar" hidden role="region" aria-label="Live Website Preview Controls">
+    <div class="preview-bar-badge">
+      <span class="preview-dot" aria-hidden="true"></span>
+      <span>Live Preview Mode</span>
+    </div>
+    <div class="preview-bar-actions">
+      <button type="button" class="btn-ghost btn-sm" id="preview-edit-btn">← Back &amp; Edit Details</button>
+      <button type="button" class="btn-ghost btn-sm" id="preview-media-btn">📷 Change Photos / Music</button>
+      <button type="button" class="btn-ghost btn-sm" id="preview-regen-btn">🔄 Regenerate Messages</button>
+      <button type="button" class="btn-luxury btn-sm" id="preview-confirm-btn">Generate My Website ❤️</button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       PASSWORD GATE MODAL (For protected /surprise/:id websites)
+       ================================================================ -->
+  <div class="creator-modal-overlay password-gate-overlay" id="password-gate-modal" hidden role="dialog" aria-modal="true" aria-label="Unlock Surprise Website">
+    <div class="creator-modal-backdrop gate-romantic-backdrop"></div>
+    <div class="gate-floating-hearts" aria-hidden="true">
+      <span>❤️</span><span>✨</span><span>💖</span><span>💌</span><span>❤️</span>
+    </div>
+    <div class="creator-modal-card glass-panel password-gate-card">
+      <div class="gate-icon" aria-hidden="true">🔐❤️</div>
+      <h2 class="creator-modal-title" id="gate-title">Someone created a beautiful surprise just for you ❤️</h2>
+      <p class="creator-modal-sub" id="gate-subtitle">Enter the secret password to unlock your little universe 💌</p>
+      <p class="gate-hint" id="gate-hint" hidden></p>
+      <form id="password-gate-form" class="gate-form">
+        <div class="password-input-wrap">
+          <input type="password" id="gate-password-input" class="field-input" placeholder="Enter secret password..." required autocomplete="off" />
+          <button type="button" class="pw-toggle-btn" id="gate-pw-toggle" aria-label="Show or hide password">👁️</button>
+        </div>
+        <p class="gate-error" id="gate-error" hidden></p>
+        <button type="submit" class="btn-luxury btn-glow" id="gate-unlock-btn">
+          <span>Unlock My Surprise ❤️</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       CREATE / EDIT YOUR OWN NEW YEAR LOVE WEBSITE MODAL
+       ================================================================ -->
+  <div class="creator-modal-overlay" id="creator-modal" hidden role="dialog" aria-modal="true" aria-label="Create Your Own New Year Love Website">
+    <div class="creator-modal-backdrop" id="creator-backdrop"></div>
+    <div class="creator-modal-card glass-panel creator-wizard-card">
+      <div class="creator-modal-header">
+        <div>
+          <span class="creator-badge">✨ Personalized Surprise Creator</span>
+          <h2 class="creator-modal-title" id="creator-modal-heading">Create Your Own New Year Love Website ❤️</h2>
+        </div>
+        <button type="button" class="studio-close" id="creator-close-btn" aria-label="Close creator">×</button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="creator-steps creator-steps-4" role="tablist">
+        <button type="button" class="creator-step is-active" data-step="0">
+          <span class="step-num">1</span>
+          <span>Occasion</span>
+        </button>
+        <button type="button" class="creator-step" data-step="1">
+          <span class="step-num">2</span>
+          <span>Names &amp; Bond</span>
+        </button>
+        <button type="button" class="creator-step" data-step="2">
+          <span class="step-num">3</span>
+          <span>Messages &amp; Security</span>
+        </button>
+        <button type="button" class="creator-step" data-step="3">
+          <span class="step-num">4</span>
+          <span>Photos, Videos &amp; Music</span>
+        </button>
+      </div>
+
+      <form id="creator-form" class="creator-form-body" novalidate>
+        <!-- STEP 0: OCCASION SELECTION -->
+        <div class="creator-step-pane is-active" data-step-pane="0">
+          <p class="creator-pane-intro">Choose the occasion for your personalized surprise website:</p>
+          <div class="occasion-grid" id="occasion-grid">
+            <button type="button" class="occasion-card is-selected" data-occasion="New Year Surprise"><span>🎆</span><strong>New Year Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Birthday Surprise"><span>🎂</span><strong>Birthday Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Anniversary Surprise"><span>💍</span><strong>Anniversary Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Valentine's Day"><span>💘</span><strong>Valentine's Day</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Girlfriend / Boyfriend Love Surprise"><span>❤️</span><strong>GF / BF Love Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Future Wife / Future Husband Surprise"><span>🥹</span><strong>Future Wife / Husband</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Best Friend Surprise"><span>🫂</span><strong>Best Friend Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Wedding Surprise"><span>👰</span><strong>Wedding Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Proposal Surprise"><span>💍</span><strong>Proposal Surprise</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Friendship Day"><span>🎉</span><strong>Friendship Day</strong></button>
+            <button type="button" class="occasion-card" data-occasion="Custom Special Occasion"><span>✨</span><strong>Custom Occasion</strong></button>
+          </div>
+          <input type="hidden" name="occasion" id="cf-occasion" value="New Year Surprise" />
+          <label class="field-label" id="cf-custom-occasion-wrap" hidden>
+            <span>Custom Occasion Name</span>
+            <input type="text" name="customOccasion" id="cf-custom-occasion" class="field-input" placeholder="e.g. Graduation Day, Engagement, 100 Days Together" />
+          </label>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="creator-step-pane" data-step-pane="1">
+          <div class="creator-grid-2">
+            <label class="field-label">
+              <span>Your Name *</span>
+              <input type="text" name="yourName" id="cf-your-name" class="field-input" placeholder="e.g. Aarav" required />
+            </label>
+            <label class="field-label">
+              <span>Your Loved One's Name *</span>
+              <input type="text" name="lovedOneName" id="cf-loved-name" class="field-input" placeholder="e.g. Ananya" required />
+            </label>
+          </div>
+
+          <div class="creator-grid-2">
+            <label class="field-label">
+              <span>Your Email (optional, for creator recovery)</span>
+              <input type="email" name="creatorEmail" id="cf-creator-email" class="field-input" placeholder="e.g. you@example.com" />
+            </label>
+            <label class="field-label">
+              <span>Relationship Type *</span>
+              <select name="relationshipType" id="cf-relationship" class="field-input">
+                <option value="Girlfriend">Girlfriend</option>
+                <option value="Boyfriend">Boyfriend</option>
+                <option value="Wife">Wife</option>
+                <option value="Husband">Husband</option>
+                <option value="Bestie">Bestie</option>
+                <option value="Crush">Crush</option>
+                <option value="Future Wife">Future Wife</option>
+                <option value="Future Husband">Future Husband</option>
+                <option value="Someone Special">Someone Special</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="creator-grid-3">
+            <label class="field-label">
+              <span>Romantic Nickname</span>
+              <input type="text" name="nickname" id="cf-nickname" class="field-input" placeholder="e.g. My Sunshine, Jaan" />
+            </label>
+            <label class="field-label">
+              <span>Loved One's Age (optional)</span>
+              <input type="number" name="lovedOneAge" id="cf-loved-age" class="field-input" placeholder="e.g. 23" min="1" max="120" />
+            </label>
+            <label class="field-label">
+              <span>Celebration Year *</span>
+              <input type="number" name="newYear" id="cf-new-year" class="field-input" value="2027" min="2025" max="2100" required />
+            </label>
+          </div>
+          <input type="hidden" name="yourAge" id="cf-your-age" value="" />
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="creator-step-pane" data-step-pane="2">
+          <label class="field-label">
+            <span>Personal Love Message</span>
+            <textarea name="personalMessage" id="cf-personal-msg" class="field-textarea" rows="3" placeholder="Write what they mean to you from the heart..."></textarea>
+          </label>
+
+          <div class="creator-grid-2">
+            <label class="field-label">
+              <span>Special Memories</span>
+              <textarea name="specialMemories" id="cf-special-memories" class="field-textarea" rows="2" placeholder="Your favorite trips, late-night talks, or moments..."></textarea>
+            </label>
+            <label class="field-label">
+              <span>Future Dreams</span>
+              <textarea name="futureDreams" id="cf-future-dreams" class="field-textarea" rows="2" placeholder="What you dream of building together..."></textarea>
+            </label>
+          </div>
+
+          <div class="creator-grid-3">
+            <label class="field-label">
+              <span>Marriage Promise (optional)</span>
+              <input type="text" name="marriagePromise" id="cf-marriage-promise" class="field-input" placeholder="A forever vow (optional)" />
+            </label>
+            <label class="field-label">
+              <span>Favorite Romantic Song</span>
+              <input type="text" name="favoriteSong" id="cf-favorite-song" class="field-input" placeholder="e.g. Perfect - Ed Sheeran" />
+            </label>
+            <label class="field-label">
+              <span>Choose Website Style</span>
+              <select name="websiteStyle" id="cf-style" class="field-input">
+                <option value="Romantic">Romantic</option>
+                <option value="Cute">Cute</option>
+                <option value="Emotional">Emotional</option>
+                <option value="Cinematic">Cinematic</option>
+                <option value="Friendship">Friendship</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="security-box">
+            <h4>🔐 Private Website Password Protection (Required)</h4>
+            <div class="creator-grid-2">
+              <label class="field-label">
+                <span>Set Website Password * (min 6 chars)</span>
+                <div class="password-input-wrap">
+                  <input type="password" name="password" id="cf-password" class="field-input" placeholder="Create a private password" autocomplete="new-password" required />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="cf-password" aria-label="Show or hide password">👁️</button>
+                </div>
+                <div class="pw-strength-bar"><span id="cf-pw-strength-fill"></span></div>
+                <small class="pw-strength-label" id="cf-pw-strength-label">Enter at least 6 characters</small>
+              </label>
+              <label class="field-label">
+                <span>Confirm Password *</span>
+                <div class="password-input-wrap">
+                  <input type="password" name="confirmPassword" id="cf-confirm-password" class="field-input" placeholder="Re-enter password" autocomplete="new-password" required />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="cf-confirm-password" aria-label="Show or hide confirm password">👁️</button>
+                </div>
+              </label>
+            </div>
+            <div class="creator-grid-2">
+              <label class="field-label">
+                <span>Password Hint (optional)</span>
+                <input type="text" name="passwordHint" id="cf-password-hint" class="field-input" placeholder="e.g. The month we first met" />
+              </label>
+              <label class="field-label">
+                <span>Custom Welcome Text on Password Screen (optional)</span>
+                <input type="text" name="welcomeText" id="cf-welcome-text" class="field-input" placeholder="e.g. For my favorite human in the world ❤️" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="creator-step-pane" data-step-pane="3">
+          <div class="upload-cards-grid">
+            <div class="upload-drop-card">
+              <div class="upload-drop-icon">💑</div>
+              <h4>Couple Photos</h4>
+              <p>Used in Hero &amp; Love Story chapters (up to 10)</p>
+              <label class="btn-ghost file-label">
+                <span>Choose Couple Photos</span>
+                <input type="file" id="cf-couple-photos" accept="image/*" multiple hidden />
+              </label>
+              <div class="upload-file-list" id="list-couple-photos"></div>
+            </div>
+
+            <div class="upload-drop-card">
+              <div class="upload-drop-icon">📸</div>
+              <h4>Memories Photos</h4>
+              <p>Displayed in the 3D Polaroid gallery (up to 20)</p>
+              <label class="btn-ghost file-label">
+                <span>Choose Memory Photos</span>
+                <input type="file" id="cf-memory-photos" accept="image/*" multiple hidden />
+              </label>
+              <div class="upload-file-list" id="list-memory-photos"></div>
+            </div>
+
+            <div class="upload-drop-card">
+              <div class="upload-drop-icon">🎬</div>
+              <h4>Upload Videos</h4>
+              <p>Cinematic video moments (MP4/MOV, up to 6)</p>
+              <label class="btn-ghost file-label">
+                <span>Choose Videos</span>
+                <input type="file" id="cf-videos" accept="video/*" multiple hidden />
+              </label>
+              <div class="upload-file-list" id="list-videos"></div>
+            </div>
+
+            <div class="upload-drop-card">
+              <div class="upload-drop-icon">🎵</div>
+              <h4>Background Music</h4>
+              <p>Upload MP3/WAV/M4A (or use built-in piano)</p>
+              <label class="btn-ghost file-label">
+                <span>Choose Music File</span>
+                <input type="file" id="cf-music" accept="audio/*" hidden />
+              </label>
+              <div class="upload-file-list" id="list-music"></div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="creator-modal-footer">
+        <div class="creator-footer-left">
+          <button type="button" class="btn-ghost" id="creator-prev-btn" hidden>← Previous</button>
+        </div>
+        <div class="creator-footer-right">
+          <button type="button" class="btn-ghost" id="creator-next-btn">Next Step →</button>
+          <button type="button" class="btn-ghost" id="creator-preview-btn">Preview Live Website ✨</button>
+          <button type="button" class="btn-luxury btn-glow" id="creator-submit-btn">
+            <span id="creator-submit-text">Generate My Website ❤️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       RESULT & WHATSAPP SHARE MODAL
+       ================================================================ -->
+  <div class="creator-modal-overlay" id="share-result-modal" hidden role="dialog" aria-modal="true" aria-label="Your New Year Surprise Is Ready">
+    <div class="creator-modal-backdrop" id="share-result-backdrop"></div>
+    <div class="creator-modal-card glass-panel share-result-card">
+      <button type="button" class="studio-close" id="share-result-close" aria-label="Close">×</button>
+      <div class="result-celebration-icon" aria-hidden="true">🎆❤️💍</div>
+      <h2 class="creator-modal-title">Your New Year Surprise Is Ready! ❤️🎆</h2>
+      <p class="creator-modal-sub">Share this unique link with your loved one — it works on every phone and computer.</p>
+
+      <div class="generated-url-box">
+        <input type="text" id="generated-url-input" class="field-input" readonly />
+        <button type="button" class="btn-ghost" id="copy-generated-url-btn">Copy Link</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-luxury" id="open-generated-url-btn">Open Website</a>
+      </div>
+
+      <div class="whatsapp-box">
+        <label class="field-label">
+          <span>Customize Your WhatsApp Message before sharing:</span>
+          <textarea id="whatsapp-message-input" class="field-textarea" rows="7"></textarea>
+        </label>
+        <div class="whatsapp-actions">
+          <button type="button" class="btn-whatsapp" id="share-whatsapp-btn">
+            <span>Share on WhatsApp ❤️</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="result-footer-actions">
+        <button type="button" class="btn-ghost" id="result-dashboard-btn">📂 My Dashboard</button>
+        <button type="button" class="btn-ghost" id="result-create-another-btn">✨ Create Another Website</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       CREATOR DASHBOARD MODAL
+       ================================================================ -->
+  <div class="creator-modal-overlay" id="dashboard-modal" hidden role="dialog" aria-modal="true" aria-label="My Created Websites Dashboard">
+    <div class="creator-modal-backdrop" id="dashboard-backdrop"></div>
+    <div class="creator-modal-card glass-panel dashboard-card">
+      <div class="creator-modal-header">
+        <div>
+          <span class="creator-badge">📂 Creator Dashboard</span>
+          <h2 class="creator-modal-title">My New Year Surprise Websites</h2>
+        </div>
+        <button type="button" class="studio-close" id="dashboard-close-btn" aria-label="Close dashboard">×</button>
+      </div>
+
+      <div class="dashboard-toolbar">
+        <p class="dashboard-count" id="dashboard-count">Loading your websites...</p>
+        <button type="button" class="btn-luxury btn-sm" id="dashboard-create-btn">+ Create Another Website ❤️</button>
+      </div>
+
+      <div class="dashboard-list" id="dashboard-list">
+        <!-- Populated dynamically from /api/websites -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Hidden Quick Upload Input for Media Slots -->
+  <input type="file" id="quick-slot-file-input" accept="image/*" hidden />
+
+  <!-- ================================================================
+       LIBRARIES (Graceful fallbacks built into JS if offline)
+       ================================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+
+  <!-- App Scripts -->
+  <script src="/js/config.js" defer></script>
+  <script src="/js/audio.js" defer></script>
+  <script src="/js/effects.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/creator.js" defer></script>
+</body>
+</html>

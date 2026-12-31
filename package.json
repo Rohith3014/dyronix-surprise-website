@@ -1,0 +1,20 @@
+{
+  "name": "new-year-love-website-creator",
+  "version": "1.0.0",
+  "description": "Multi-User Personalized New Year Surprise Website Creator with persistent database, media storage, unique URLs, and WhatsApp sharing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.3"
+  }
+}
